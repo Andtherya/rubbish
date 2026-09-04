@@ -12,5 +12,5 @@ const server = http.createServer((req, res) => {
 });
 
 server.listen(PORT, () => {
-    console.log(`Server running at ${PORT}/`);
+    console.log(`Server running at ${PORT}`);
 });
