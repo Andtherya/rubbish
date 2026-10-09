@@ -17,7 +17,7 @@ class Handler(BaseHTTPRequestHandler):
         pass
 
 if __name__ == '__main__':
-    PORT = 3047
+    PORT = 19168
     server = HTTPServer(('', PORT), Handler)
     print(f'Server running at {PORT}')
     server.serve_forever()
