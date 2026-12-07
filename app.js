@@ -1,11 +1,11 @@
+
 'use strict';
 
 const http = require('http');
 const fs = require('fs');
 const path = require('path');
 
-const HOST = '127.0.0.1';
-const PORT = 8100;
+const PORT = Number(process.env.PORT || 8308);
 const INDEX_FILE = path.join(__dirname, 'index.html');
 
 const server = http.createServer((req, res) => {
@@ -28,4 +28,10 @@ const server = http.createServer((req, res) => {
   });
 });
 
-server.listen(PORT, HOST);
+server.listen(PORT, () => {
+  console.log(`Server is running on port ${PORT}`);
+});
+
+server.on('error', (err) => {
+  console.error('Server error:', err.message);
+});
